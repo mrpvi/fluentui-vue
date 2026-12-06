@@ -6,6 +6,19 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-07
+
+### Fixed
+
+- Kept the caret in place when editing a controlled Textarea value.
+- Updated the exported `packageVersion` to match the release.
+
+## [1.0.3] - 2026-10-21
+
+### Fixed
+
+- Corrected Slider RTL geometry and focus styling.
+
 ## [1.0.2] - 2026-09-26
 
 ### Fixed
@@ -79,7 +92,9 @@ The project follows [Semantic Versioning](https://semver.org/).
 - ESM, CommonJS, TypeScript declarations, and a standalone stylesheet.
 - Unit, Chromium, Firefox, WebKit, visual-regression, packed-package, and clean-consumer verification.
 
-[Unreleased]: https://github.com/mrpvi/fluentui-vue/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/mrpvi/fluentui-vue/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/mrpvi/fluentui-vue/releases/tag/v1.0.4
+[1.0.3]: https://github.com/mrpvi/fluentui-vue/releases/tag/v1.0.3
 [1.0.2]: https://github.com/mrpvi/fluentui-vue/releases/tag/v1.0.2
 [1.0.1]: https://github.com/mrpvi/fluentui-vue/releases/tag/v1.0.1
 [1.0.0]: https://github.com/mrpvi/fluentui-vue/releases/tag/v1.0.0
