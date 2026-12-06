@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { defineComponent, h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Field from '../src/components/Field/Field.vue';
 import Textarea from '../src/components/Textarea/Textarea.vue';
@@ -93,6 +93,31 @@ describe('FTextarea', () => {
 
     await wrapper.setProps({ modelValue: 'Accepted edit' });
     expect(textarea.element.value).toBe('Accepted edit');
+  });
+
+  it('uses the parent-transformed value without changing the input event payload', async () => {
+    const model = ref('ORIGINAL');
+    const wrapper = mount(
+      defineComponent({
+        setup: () => () =>
+          h(Textarea, {
+            modelValue: model.value,
+            'onUpdate:modelValue': (value: string) => {
+              model.value = value.toUpperCase();
+            },
+          }),
+      }),
+    );
+    const control = wrapper.getComponent(Textarea);
+    const textarea = wrapper.get('textarea');
+
+    textarea.element.value = 'Edited';
+    await textarea.trigger('input');
+
+    expect(textarea.element.value).toBe('EDITED');
+    expect(control.emitted('update:modelValue')).toEqual([['Edited']]);
+    expect(control.emitted('input')).toEqual([[expect.any(Event), { value: 'Edited' }]]);
+    expect(control.emitted('change')).toBeUndefined();
   });
 
   it('prefers modelValue when both value props are provided', () => {

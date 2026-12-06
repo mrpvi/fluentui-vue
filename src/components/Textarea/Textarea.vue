@@ -21,6 +21,7 @@ const textarea = ref<HTMLTextAreaElement | null>(null);
 const initialValue = props.defaultValue ?? '';
 const internalValue = ref(initialValue);
 const isControlled = useIsPropProvided('modelValue');
+const controlledInputRevision = ref(0);
 const isSizeProvided = useIsPropProvided('size');
 let form: HTMLFormElement | null = null;
 
@@ -109,11 +110,14 @@ onMounted(() => {
 
 onBeforeUnmount(() => form?.removeEventListener('reset', handleFormReset));
 
+// Reconcile after the parent renders, even when it rejects an edit and the prop stays unchanged.
 watch(
-  () => props.modelValue,
-  (value) => {
-    if (isControlled && textarea.value) {
-      textarea.value.value = value ?? '';
+  [() => props.modelValue, controlledInputRevision],
+  ([modelValue]) => {
+    const target = textarea.value;
+    const value = modelValue ?? '';
+    if (isControlled && target && target.value !== value) {
+      target.value = value;
     }
   },
   { flush: 'post' },
@@ -124,7 +128,7 @@ function handleInput(event: Event) {
   const value = target.value;
 
   if (isControlled) {
-    target.value = props.modelValue ?? '';
+    controlledInputRevision.value += 1;
   } else {
     internalValue.value = value;
   }
